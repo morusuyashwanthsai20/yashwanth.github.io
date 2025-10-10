@@ -3,11 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Morusu Yashwanth Sai</title>
+    <title>Morusu Yashwanth Sai - Java Developer</title>
     <!-- Favicon: A gold 'Y' symbol for the browser tab -->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='90' font-size='90' text-anchor='middle' fill='%23EDC967' font-family='Inter, sans-serif' font-weight='700'%3EY%3C/text%3E%3C/svg%3E" type="image/svg+xml">
-    <!-- Tailwind CSS CDN -->
+    
+    <!-- Tailwind CSS CDN and Custom Configuration -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Custom Tailwind colors for better maintainability
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#0A192F',
+                        'light-dark-blue': '#112240',
+                        'gold': '#EDC967',
+                        'text-light': '#CCD6F6',
+                        'text-muted': '#94A3B8',
+                    }
+                }
+            }
+        }
+    </script>
+    
     <!-- Google Fonts - Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +35,7 @@
     <!-- GSAP for smooth animation -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/gsap.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.3/ScrollTrigger.min.js"></script>
+
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -25,18 +44,6 @@
             background-color: #0A192F; /* Dark Blue */
             color: #CCD6F6; /* Light Blue/Gray for text */
             cursor: none; /* Hides the default cursor */
-        }
-        .text-gold {
-            color: #EDC967; /* New Gold */
-        }
-        .bg-dark-blue {
-            background-color: #0A192F;
-        }
-        .bg-light-dark-blue {
-            background-color: #112240;
-        }
-        .border-gold {
-            border-color: #EDC967;
         }
         /* Custom scrollbar styles */
         ::-webkit-scrollbar {
@@ -54,7 +61,7 @@
         }
         .spinner {
             border: 4px solid rgba(255, 255, 255, 0.3);
-            border-top: 4px solid #EDC967;
+            border-top: 4px solid var(--tw-colors-gold);
             border-radius: 50%;
             width: 24px;
             height: 24px;
@@ -64,7 +71,7 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        /* New mouse pointer styles */
+        /* Mouse pointer styles */
         .cursor-ring, .cursor-dot {
             position: fixed;
             top: 0;
@@ -72,6 +79,7 @@
             border-radius: 50%;
             pointer-events: none;
             z-index: 9999;
+            transition: transform 0.1s ease-out; /* Add transition for smoothness */
         }
         .cursor-ring {
             width: 35px;
@@ -79,14 +87,12 @@
             background-color: rgba(237, 201, 103, 0.25); /* Transparent Gold Fill */
             border: 2px solid rgba(237, 201, 103, 0.4);
             transform: translate(-50%, -50%);
-            transition: transform 0.3s ease-out;
         }
         .cursor-dot {
             width: 8px;
             height: 8px;
-            background-color: #0A192F; /* Dark Blue */
+            background-color: #071321; /* Darker blue than the background (#0A192F) */
             transform: translate(-50%, -50%);
-            transition: transform 0.3s ease-out;
         }
         
         /* Interactive element hover effect for cursor */
@@ -94,173 +100,141 @@
             cursor: none; /* Hide default cursor */
         }
         .nav-link.active {
-            color: #EDC967;
+            color: var(--tw-colors-gold) !important; /* Tailwind gold color */
         }
-        /* Custom styles for the new header to match the reference site */
-        .bg-linear-to-r {
-            background-image: linear-gradient(to right, #d9d9d91f, #7373731f);
-        }
-        .backdrop-blur-md {
+        /* Custom styles for the header (Glassmorphism effect) */
+        .bg-glass {
+            background-color: rgba(17, 34, 64, 0.4); /* light-dark-blue with transparency */
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
         }
-        /* New Y-Logo Styles */
+        /* Y-Logo Styles */
         .y-logo {
             font-family: 'Inter', sans-serif;
             font-size: 2.5rem;
             line-height: 1;
             font-weight: 700;
-            color: #EDC967;
             transition: transform 0.3s ease-in-out;
-        }
-        /* New skills-related styles */
-        .skill-badge:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 5px 15px rgba(237, 201, 103, 0.2);
-            z-index: 10;
-        }
-        .skill-badge.highlighted {
-            background-color: #EDC967;
-            color: #0A192F;
-        }
-        .skill-category-box.hovered {
-            border-color: #EDC967;
-            transform: translateY(-5px);
         }
         /* Social Media Boxes Styling */
         .social-box {
             display: flex;
             align-items: center;
             text-decoration: none;
-            background-color: #EDC967;
-            color: #333;
+            background-color: var(--tw-colors-light-dark-blue);
+            color: var(--tw-colors-gold);
             padding: 15px 25px;
             border-radius: 15px;
             font-family: sans-serif;
             font-size: 1.2rem;
-            transition: transform 0.3s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             transform: translateY(0);
+            border: 1px solid transparent;
         }
         .social-box:hover {
             transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(237, 201, 103, 0.15);
+            border-color: var(--tw-colors-gold);
         }
         .social-box i {
             font-size: 1.5rem;
             margin-right: 10px;
         }
-        .social-box.linkedin-box i { color: #0077B5; }
-        .social-box.github-box i { color: #161B22; }
+        /* Instagram gradient icon coloring */
         .social-box.instagram-box i { 
             background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             font-size: 1.6rem;
         }
-        .social-box.leetcode-box i { color: #FF9E00; }
         /* Cursor for input fields */
         #email, #message {
             cursor: text;
         }
-        /* New nav social icon box styles */
-        .nav-social-box {
-            width: 36px;
-            height: 36px;
-            background-color: white;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-        .nav-social-box:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
-        }
-        .nav-social-box svg {
-            color: #161B22; /* Default icon color */
-        }
-        /* Override specific icon colors */
-        .nav-social-box.linkedin svg { color: #0077B5; }
-        .nav-social-box.instagram svg { 
-            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%,#d6249f 60%,#285AEB 90%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .nav-social-box.github svg { color: #161B22; }
         
-        /* New vertical scrollbar styles */
+        /* UPDATED: Vertical scroll progress bar styles on the right - No background */
         .scroll-progress-container {
             position: fixed;
             top: 0;
-            right: 0;
-            width: 6px;
-            height: 100%;
-            background-color: transparent; /* A transparent background for the track */
-            z-index: 1000;
+            right: 0; /* Position on the right side */
+            width: 5px; /* Thin vertical bar width */
+            height: 100%; /* Full height */
+            background-color: transparent; /* Changed to transparent for no background track */
+            z-index: 10000; 
         }
         .scroll-progress-bar {
-            width: 100%;
-            height: 10vh; /* Fixed height for the moving bar */
-            background-color: #EDC967; /* Gold */
-            position: absolute;
-            top: 0;
-            transition: transform 0.1s linear; /* Smoothness for the progress bar */
+            width: 100%; /* Full width of its container */
+            height: 0%; /* Starts at 0% height */
+            background-color: var(--tw-colors-gold); /* Solid Gold filler */
+            transition: height 0.1s linear; /* Smooth fill animation on height */
+        }
+        @media (max-width: 640px) {
+            .scroll-progress-container {
+                display: none; /* Hide on small screens to save space */
+            }
         }
 
+        /* Removed Vertical Nav Bar Styling (Left side dots) */
     </style>
 </head>
-<body class="bg-dark-blue text-gray-300">
+<body class="bg-dark-blue text-text-light">
     
-    <!-- Scroll Progress Bar -->
+    <!-- Vertical Scroll Progress Bar (Gold Bar) -->
     <div class="scroll-progress-container">
         <div id="scroll-progress-bar" class="scroll-progress-bar"></div>
     </div>
     
-    <!-- Mouse pointer elements -->
+    <!-- Mouse pointer elements (Custom Cursor) -->
     <div id="cursor-ring" class="cursor-ring"></div>
     <div id="cursor-dot" class="cursor-dot"></div>
 
     <!-- Floating Top Navigation -->
     <nav class="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full px-6">
-        <div id="navbar-container" class="flex justify-between items-center py-4 rounded-2xl bg-linear-to-r from-[#d9d9d91f] to-[#7373731f] backdrop-blur-md px-6">
-            <!-- New Y-Logo -->
-            <a href="#hero" class="y-logo interactive-element transition-all duration-300 hover:-translate-y-1">Y</a>
+        <div id="navbar-container" class="flex justify-between items-center py-4 rounded-2xl bg-glass px-6 transition-all duration-300 ease-out">
+            <!-- Y-Logo -->
+            <a href="#hero" class="y-logo text-gold interactive-element transition-all duration-300 hover:scale-110">Y</a>
             
             <!-- Navigation Links -->
-            <ul class="hidden sm:flex gap-8 lg:gap-12 text-white/25">
-                <a class="nav-link text-white interactive-element transition-all duration-300 hover:-translate-y-1" href="#about">About</a>
-                <a class="nav-link text-white interactive-element transition-all duration-300 hover:-translate-y-1" href="#projects">Projects</a>
-                <a class="nav-link text-white interactive-element transition-all duration-300 hover:-translate-y-1" href="#skills">Skills</a>
-                <a class="nav-link text-white interactive-element transition-all duration-300 hover:-translate-y-1" href="#contact">Contact</a>
+            <ul class="hidden sm:flex gap-8 lg:gap-12 text-text-muted">
+                <a class="nav-link interactive-element transition-all duration-300 hover:text-gold hover:-translate-y-1" href="#about">About</a>
+                <a class="nav-link interactive-element transition-all duration-300 hover:text-gold hover:-translate-y-1" href="#projects">Projects</a>
+                <a class="nav-link interactive-element transition-all duration-300 hover:text-gold hover:-translate-y-1" href="#skills">Skills</a>
+                <a class="nav-link interactive-element transition-all duration-300 hover:text-gold hover:-translate-y-1" href="#contact">Contact</a>
             </ul>
             
             <!-- Resume Button -->
-            <a href="Apply.pdf" target="_blank" class="py-2 px-6 rounded-full border-2 border-white text-white hover:bg-gold hover:text-dark-blue transition-all duration-300 font-medium interactive-element resume-button">
+            <a href="Apply.pdf" target="_blank" class="py-2 px-6 rounded-full border-2 border-gold text-gold hover:bg-gold hover:text-dark-blue transition-all duration-300 font-medium interactive-element resume-button shadow-lg hover:shadow-gold/50">
                 Resume
             </a>
         </div>
     </nav>
 
+    <!-- Removed Vertical Sidebar Navigation (Section Indicators) -->
+
     <main class="container mx-auto px-6 py-12 pt-[7rem] relative z-10">
         <!-- Hero Section -->
         <section id="hero" class="min-h-screen flex flex-col justify-center items-center text-center py-20">
-            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold text-gold mb-4">
-                Hi, I'm Morusu Yashwanth Sai.
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-extrabold text-gold mb-4">
+                Morusu Yashwanth Sai
             </h1>
-            <p class="text-lg sm:text-xl md:text-2xl lg:text-3xl max-w-4xl mb-8">
-                A B.Tech student and aspiring Java Backend/Full-stack Developer.
+            <p class="text-xl sm:text-2xl md:text-3xl lg:text-4xl max-w-4xl mb-12 font-medium text-text-light">
+                Aspiring <strong>Java Backend Developer</strong> focused on building robust, scalable applications with Spring Boot and Data Structures.
             </p>
+            <!-- New CTA Button -->
+            <a href="#about" class="py-3 px-10 text-xl rounded-full border-2 border-gold bg-gold text-dark-blue hover:bg-transparent hover:text-gold transition-all duration-300 font-semibold interactive-element shadow-xl shadow-gold/20">
+                Learn More <i class="fa-solid fa-arrow-down ml-3"></i>
+            </a>
         </section>
 
         <!-- About Section -->
         <section id="about" class="py-20">
-            <h2 class="text-4xl font-bold text-gold mb-6 text-center">About Me</h2>
-            <div class="max-w-3xl mx-auto text-lg leading-relaxed text-gray-300">
-                <p class="mb-4">
-                    As a B.Tech student with a strong interest in Java and web development, I'm passionate about building projects and solving complex problems. I've been learning core Java, data structures, and developing web applications using technologies like HTML, CSS, Servlets, and JSP.
+            <h2 class="text-4xl font-bold text-gold mb-8 text-center">About Me</h2>
+            <div class="max-w-3xl mx-auto text-xl leading-relaxed text-text-light p-6 rounded-xl bg-light-dark-blue shadow-2xl">
+                <p class="mb-6">
+                    As a dedicated B.Tech student, my core focus is mastering <strong>Java</strong> and <strong>Data Structures and Algorithms (DSA)</strong> to build efficient and scalable software. I believe in a 'learn by building' approach, which has driven me to actively explore the <strong>Java ecosystem</strong>, particularly <strong>Spring Boot</strong> for creating robust RESTful APIs.
                 </p>
                 <p>
-                    I enjoy learning by building and have gained hands-on experience with databases like MySQL and am actively exploring Spring Boot. My goal is to become a skilled Java backend or full-stack developer who can contribute to innovative solutions.
+                    My hands-on experience includes developing full-stack prototypes using Servlets & JSP for the frontend, combined with <strong>MySQL</strong> for persistent data management. I am actively expanding my skillset into cloud services like <strong>AWS</strong> and modern NoSQL databases like <strong>MongoDB</strong>, aiming to become a high-impact <strong>Full-stack Developer</strong>.
                 </p>
             </div>
         </section>
@@ -268,7 +242,7 @@
         <!-- Projects Section (Dynamically generated) -->
         <section id="projects" class="py-20">
             <h2 class="text-4xl font-bold text-gold mb-8 text-center">My Projects</h2>
-            <div id="projects-container" class="space-y-8 max-w-4xl mx-auto">
+            <div id="projects-container" class="space-y-12 max-w-5xl mx-auto">
                 <!-- Project cards will be injected here by JavaScript -->
             </div>
         </section>
@@ -284,22 +258,22 @@
         <!-- Contact Section -->
         <section id="contact" class="py-20">
             <h2 class="text-4xl font-bold text-gold mb-6 text-center">Get In Touch</h2>
-            <div class="max-w-2xl mx-auto text-center contact-form-box p-8 rounded-lg shadow-xl bg-light-dark-blue">
-                <p class="mb-8 text-lg">
+            <div class="max-w-2xl mx-auto text-center contact-form-box p-8 rounded-xl shadow-xl bg-light-dark-blue border-t-4 border-gold">
+                <p class="mb-8 text-lg text-text-muted">
                     I'm currently seeking opportunities as a Java developer. Feel free to connect with me!
                 </p>
                 <form id="contact-form" class="space-y-6 text-left" method="POST" action="https://formspree.io/f/xqadjpvo">
                     <div>
                         <label for="email" class="block text-sm font-medium text-gold">Your Email</label>
-                        <input type="email" id="email" name="_replyto" required placeholder="example:- abc@gmail.com" class="mt-1 block w-full bg-light-dark-blue text-white rounded-md p-3 border-gold border-2 focus:ring focus:ring-gold focus:outline-none">
+                        <input type="email" id="email" name="_replyto" required placeholder="example:- abc@gmail.com" class="mt-1 block w-full bg-dark-blue text-text-light rounded-lg p-3 border-gold border focus:ring-2 focus:ring-gold focus:outline-none placeholder:text-text-muted/50">
                     </div>
                     <div>
                         <label for="message" class="block text-sm font-medium text-gold">Your Message</label>
-                        <textarea id="message" name="message" rows="4" required placeholder="what you want to talk with me ?" class="mt-1 block w-full bg-light-dark-blue text-white rounded-md p-3 border-gold border-2 focus:ring focus:ring-gold focus:outline-none"></textarea>
+                        <textarea id="message" name="message" rows="4" required placeholder="What you want to talk with me?" class="mt-1 block w-full bg-dark-blue text-text-light rounded-lg p-3 border-gold border focus:ring-2 focus:ring-gold focus:outline-none placeholder:text-text-muted/50"></textarea>
                     </div>
                     <div class="flex items-center justify-center">
-                        <button type="submit" class="py-3 px-8 rounded-full border-2 border-gold text-gold hover:bg-gold hover:text-dark-blue transition-all duration-300 font-medium interactive-element send-button">
-                            Send
+                        <button type="submit" class="send-button py-3 px-8 rounded-full border-2 border-gold text-gold hover:bg-gold hover:text-dark-blue transition-all duration-300 font-medium interactive-element shadow-lg hover:shadow-gold/50">
+                            Send Message
                         </button>
                     </div>
                     <div id="form-message" class="mt-4 text-center text-lg font-semibold" style="display: none;"></div>
@@ -307,12 +281,12 @@
             </div>
             
             <!-- Social Media Buttons -->
-            <div class="social-container mt-8 flex flex-wrap justify-center gap-5">
-                <a href="https://www.linkedin.com/in/morusu-yashwanthsai/" target="_blank" class="social-box linkedin-box interactive-element">
+            <div class="social-container mt-12 flex flex-wrap justify-center gap-6">
+                <a href="https://www.linkedin.com/in/morusu-yashwanthsai/" target="_blank" class="social-box interactive-element">
                     <i class="fa-brands fa-linkedin"></i>
                     <span>LinkedIn</span>
                 </a>
-                <a href="https://github.com/morusuyashwanthsai20" target="_blank" class="social-box github-box interactive-element">
+                <a href="https://github.com/morusuyashwanthsai20" target="_blank" class="social-box interactive-element">
                     <i class="fa-brands fa-github"></i>
                     <span>GitHub</span>
                 </a>
@@ -320,8 +294,8 @@
                     <i class="fa-brands fa-instagram"></i>
                     <span>Instagram</span>
                 </a>
-                <a href="https://leetcode.com/u/morusu_yashwanthsai/" target="_blank" class="social-box leetcode-box interactive-element">
-                    <i class="fa-brands fa-leetcode"></i>
+                <a href="https://leetcode.com/u/morusu_yashwanthsai/" target="_blank" class="social-box interactive-element">
+                    <i class="fa-solid fa-code"></i>
                     <span>LeetCode</span>
                 </a>
             </div>
@@ -338,44 +312,50 @@
         // Data for your projects
         const projects = [
             {
-                title: "Library Management System",
-                description: "A foundational project for understanding backend development, object-oriented programming, and database interaction.",
-                skills: ["Java", "OOPS", "Spring Boot", "MySQL"],
-                link: "#" // Replace with actual project link
+                title: "Library Management System (LMS)",
+                description: "A comprehensive backend application for managing books, users, and transactions, highlighting RESTful API design and database schema implementation. Demonstrates core Java and MySQL integration.",
+                skills: ["Java", "OOPS", "REST API", "Servlets & JSP", "MySQL"],
+                link: "https://github.com/morusuyashwanthsai20/LMS_Repository" 
             },
             {
-                title: "Web App Template",
-                description: "A responsive portfolio site built with HTML, Tailwind CSS, and vanilla JavaScript.",
-                skills: ["HTML", "CSS", "JavaScript", "Tailwind CSS"],
-                link: "#" // Replace with actual project link
+                title: "URL Shortener Microservice (Conceptual)",
+                description: "A service designed to accept long URLs and return a shortened, unique version. This conceptual project emphasizes efficient hashing, error handling, and future deployment readiness using modern backend frameworks.",
+                skills: ["Java", "Spring Boot", "Microservices", "MongoDB", "Data Hashing"],
+                link: "https://github.com/morusuyashwanthsai20/URL_Shortener_Example" 
+            },
+            {
+                title: "Personal Portfolio & Web Template",
+                description: "A responsive, single-page application built to practice modern front-end technologies, state-of-the-art CSS styling (Tailwind CSS), and smooth UI/UX with GSAP animations.",
+                skills: ["HTML5", "Tailwind CSS", "JavaScript", "GSAP", "Responsive Design"],
+                link: "https://github.com/morusuyashwanthsai20/Portfolio_Template" 
             },
         ];
 
         // Data for your skills, now separated into categories
         const skills = [
             {
-                category: "Programming Languages",
-                list: ["Java with DSA", "Java", "OOPS", "Python"]
+                category: "Backend & Core Engineering",
+                list: ["Java (Core)", "Data Structures & Algorithms (DSA)", "Object-Oriented Programming (OOPS)", "Spring Boot (Learning)"]
             },
             {
-                category: "Software Development",
-                list: ["HTML", "CSS", "JavaScript", "Tailwind CSS", "Servlets & JSP", "Spring Boot", "MySQL", "MongoDB", "AWS"]
+                category: "Web & Database Technologies",
+                list: ["HTML/CSS/JavaScript", "Tailwind CSS", "Servlets & JSP", "MySQL", "MongoDB", "RESTful APIs", "Git/GitHub"]
             }
         ];
         
         // Function to create a project card
         function createProjectCard(project) {
-            const skillsHtml = project.skills.map(skill => `<span class="inline-block bg-dark-blue rounded-full px-3 py-1 text-sm font-semibold text-gold mr-2 mb-2">${skill}</span>`).join('');
+            const skillsHtml = project.skills.map(skill => `<span class="inline-block bg-dark-blue rounded-full px-3 py-1 text-sm font-semibold text-gold mr-2 mb-2 border border-gold/50">${skill}</span>`).join('');
             
             return `
-                <div class="project-card bg-light-dark-blue p-8 rounded-lg shadow-xl border border-transparent transition-all duration-300 hover:border-gold">
-                    <h3 class="text-2xl font-bold text-gold mb-2">${project.title}</h3>
-                    <p class="text-gray-300 text-lg mb-4">${project.description}</p>
-                    <div class="flex flex-wrap">
+                <div class="project-card bg-light-dark-blue p-8 rounded-xl shadow-xl border border-transparent transition-all duration-300 hover:border-gold hover:shadow-gold/20">
+                    <h3 class="text-3xl font-bold text-gold mb-3">${project.title}</h3>
+                    <p class="text-text-light text-lg mb-4">${project.description}</p>
+                    <div class="flex flex-wrap mb-4">
                         ${skillsHtml}
                     </div>
-                    <a href="${project.link}" target="_blank" class="mt-4 inline-block text-gold hover:underline font-medium transition-all duration-300">
-                        View Project &rarr;
+                    <a href="${project.link}" target="_blank" class="mt-4 inline-block text-gold hover:underline font-medium transition-all duration-300 interactive-element">
+                        View Code <i class="fa-brands fa-github ml-2"></i>
                     </a>
                 </div>
             `;
@@ -394,15 +374,15 @@
             
             skills.forEach(skillCategory => {
                 const skillsHtml = skillCategory.list.map(skill => `
-                    <div class="skill-badge bg-dark-blue text-gold px-4 py-2 rounded-lg shadow-md hover:bg-gold hover:text-dark-blue transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="skill-badge bg-dark-blue text-text-light px-4 py-2 rounded-lg shadow-md hover:bg-gold hover:text-dark-blue transition-all duration-300 transform hover:-translate-y-1 font-medium border border-dark-blue hover:border-gold">
                         ${skill}
                     </div>
                 `).join('');
 
                 const categoryHtml = `
-                    <div class="skill-category-box bg-light-dark-blue p-6 rounded-lg shadow-lg border border-transparent transition-all duration-300">
-                        <h3 class="text-xl font-semibold mb-4 text-gold">${skillCategory.category}</h3>
-                        <div class="flex flex-wrap justify-center gap-4">
+                    <div class="skill-category-box bg-light-dark-blue p-6 rounded-xl shadow-lg border border-text-muted/30 transition-all duration-300 hover:border-gold">
+                        <h3 class="text-xl font-semibold mb-6 text-gold text-center">${skillCategory.category}</h3>
+                        <div class="flex flex-wrap justify-center gap-3">
                             ${skillsHtml}
                         </div>
                     </div>
@@ -411,13 +391,13 @@
             });
         }
 
-        // Mouse Pointer Animation
+        // GSAP Scroll Animations and other effects
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Custom Cursor Logic ---
         const cursorRing = document.getElementById('cursor-ring');
         const cursorDot = document.getElementById('cursor-dot');
         const navLinks = document.querySelectorAll('.nav-link');
-        const interactiveElements = document.querySelectorAll('.interactive-element');
-        const sendButton = document.querySelector('.send-button');
-        const contactBox = document.querySelector('.contact-form-box');
         const emailInput = document.getElementById('email');
         const messageInput = document.getElementById('message');
 
@@ -427,269 +407,148 @@
             mouseX = e.clientX;
             mouseY = e.clientY;
         });
-
-        // Interactive element hover effect for cursor
-        let isHoveringInteractive = false;
         
         // Animate cursor for general movement
         gsap.ticker.add(() => {
-            if (!isHoveringInteractive) {
-                // Animate the dot to follow the mouse position directly with a slight lag
-                gsap.to(cursorDot, {
-                    x: mouseX,
-                    y: mouseY,
-                    duration: 0.1,
-                    ease: "power2.out"
-                });
-                // Animate the ring to follow the dot's position with a larger lag
-                gsap.to(cursorRing, {
-                    x: mouseX,
-                    y: mouseY,
-                    width: 35,
-                    height: 35,
-                    borderRadius: '50%',
-                    duration: 0.2, 
-                    ease: "power2.out"
-                });
-            }
-        });
-
-        // GSAP Scroll Animations and other effects
-        gsap.registerPlugin(ScrollTrigger);
-
-        // Floating Y-Logo animation
-        gsap.to('.y-logo', {
-            y: -5,
-            duration: 1.5,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1
-        });
-        
-        // Pulsing Resume button
-        gsap.to('.resume-button', {
-            scale: 1.05,
-            duration: 1.2,
-            ease: "power1.inOut",
-            yoyo: true,
-            repeat: -1
-        });
-
-        // Dynamic Header Background Color
-        gsap.to('#navbar-container', {
-            backgroundColor: 'rgba(17, 34, 64, 0.95)',
-            boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)',
-            duration: 0.5,
-            ease: "power1.out",
-            scrollTrigger: {
-                trigger: '#hero',
-                start: 'bottom top',
-                toggleActions: 'play none none reverse',
-            }
-        });
-
-        // Staggered text reveal for Hero Section
-        gsap.from('#hero h1, #hero p', {
-            opacity: 0,
-            y: 50,
-            stagger: 0.3,
-            duration: 1,
-            ease: "power2.out",
-            delay: 0.5
-        });
-
-        const sections = ['about', 'projects', 'skills', 'contact'];
-
-        sections.forEach(id => {
-            const section = document.getElementById(id);
-            if (section) {
-                gsap.fromTo(section, 
-                    { opacity: 0, y: 50 },
-                    { 
-                        opacity: 1, 
-                        y: 0, 
-                        duration: 1, 
-                        scrollTrigger: {
-                            trigger: section,
-                            start: "top 80%", // Start animation when top of section is 80% down the viewport
-                            toggleActions: "play none none none"
-                        }
-                    }
-                );
-            }
-        });
-
-
-        // Intersection Observer for active navigation links
-        const sectionObserverOptions = {
-            root: null,
-            rootMargin: "0px",
-            threshold: 0.5
-        };
-
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    navLinks.forEach(link => {
-                        link.classList.remove('active');
-                        if (link.getAttribute('href').substring(1) === entry.target.id) {
-                            link.classList.add('active');
-                        }
-                    });
-                }
+            // Animate the dot to follow the mouse position directly with a slight lag
+            gsap.to(cursorDot, {
+                x: mouseX,
+                y: mouseY,
+                duration: 0.1,
+                ease: "power2.out"
             });
-        }, sectionObserverOptions);
-
-        document.querySelectorAll('main section').forEach(section => {
-            sectionObserver.observe(section);
-        });
-
-        // Form submission handling
-        const contactForm = document.getElementById('contact-form');
-        const formMessage = document.getElementById('form-message');
-
-        contactForm.addEventListener('submit', async function(event) {
-            event.preventDefault(); // Prevent default form submission
-
-            const sendButton = contactForm.querySelector('.send-button');
-
-            // Show a simple loading indicator
-            sendButton.innerHTML = `<span class="spinner"></span>`;
-            sendButton.disabled = true;
-
-            const response = await fetch(contactForm.action, {
-                method: contactForm.method,
-                body: new FormData(contactForm),
-                headers: {
-                    'Accept': 'application/json'
-                }
+            // Animate the ring to follow the dot's position with a larger lag
+            gsap.to(cursorRing, {
+                x: mouseX,
+                y: mouseY,
+                duration: 0.2, 
+                ease: "power2.out"
             });
-
-            if (response.ok) {
-                formMessage.textContent = 'Message sent! Thank you for reaching out.';
-                formMessage.style.color = '#EDC967'; // Gold color for success
-            } else {
-                formMessage.textContent = 'Oops! There was a problem submitting your form.';
-                formMessage.style.color = '#FF4500'; // Orange-Red for error
-            }
-
-            formMessage.style.display = 'block';
-            // Reset the button
-            sendButton.innerHTML = 'Send';
-            sendButton.disabled = false;
-            // Clear the form
-            contactForm.reset();
         });
 
-        // Run functions on page load
+        // Set up interactive hover logic and initial setup
         window.onload = () => {
+            // Render dynamic content and vertical navigation
             renderProjects();
             renderSkills();
 
-            // All event listeners for dynamic content
-            const projectCards = document.querySelectorAll('.project-card');
-            const skillCategoryBoxes = document.querySelectorAll('.skill-category-box');
-
-            // Event listeners for cursor interaction
+            // The elements that trigger the custom cursor expansion
+            const interactiveElements = document.querySelectorAll('.interactive-element, .social-box, .skill-badge');
+            
             interactiveElements.forEach(el => {
                 el.addEventListener('mouseenter', () => {
-                    isHoveringInteractive = true;
                     const rect = el.getBoundingClientRect();
                     gsap.to(cursorRing, {
                         x: rect.left + rect.width / 2,
                         y: rect.top + rect.height / 2,
                         width: rect.width + 10,
                         height: rect.height + 10,
-                        borderRadius: '12px',
+                        borderRadius: el.classList.contains('rounded-full') ? '9999px' : '12px',
                         duration: 0.3,
                         ease: "power2.out"
                     });
-                    gsap.to(cursorDot, { opacity: 0, duration: 0.3 });
+                    // FIX: Make cursorDot INVISIBLE when ring expands
+                    gsap.to(cursorDot, { opacity: 0, duration: 0.1 }); 
                 });
                 el.addEventListener('mouseleave', () => {
-                    isHoveringInteractive = false;
                     gsap.to(cursorRing, {
-                        x: mouseX,
-                        y: mouseY,
                         width: 35,
                         height: 35,
                         borderRadius: '50%',
                         duration: 0.3,
                         ease: "power2.out"
                     });
-                    gsap.to(cursorDot, { opacity: 1, duration: 0.3 });
-                });
-            });
-            
-            // Re-apply event listeners for new elements
-            const allInteractiveElements = document.querySelectorAll('.nav-link, a, .interactive-element');
-            const socialLinks = document.querySelectorAll('.social-box');
-            
-            allInteractiveElements.forEach(el => {
-                el.addEventListener('mouseenter', () => {
-                    isHoveringInteractive = true;
-                    const rect = el.getBoundingClientRect();
-                    gsap.to(cursorRing, {
-                        x: rect.left + rect.width / 2,
-                        y: rect.top + rect.height / 2,
-                        width: rect.width + 10,
-                        height: rect.height + 10,
-                        borderRadius: '12px',
-                        duration: 0.3,
-                        ease: "power2.out"
-                    });
-                    gsap.to(cursorDot, { opacity: 0, duration: 0.3 });
-                });
-                el.addEventListener('mouseleave', () => {
-                    isHoveringInteractive = false;
-                    gsap.to(cursorRing, {
-                        x: mouseX,
-                        y: mouseY,
-                        width: 35,
-                        height: 35,
-                        borderRadius: '50%',
-                        duration: 0.3,
-                        ease: "power2.out"
-                    });
+                    // FIX: Make cursorDot VISIBLE again when ring shrinks
                     gsap.to(cursorDot, { opacity: 1, duration: 0.3 });
                 });
             });
 
-            emailInput.addEventListener('mouseenter', () => {
-                gsap.to(cursorRing, { opacity: 0, duration: 0.1 });
-                gsap.to(cursorDot, { opacity: 0, duration: 0.1 });
-                document.body.style.cursor = 'text';
+            // Specific hover state for input fields
+            [emailInput, messageInput].forEach(input => {
+                input.addEventListener('mouseenter', () => {
+                    gsap.to(cursorRing, { opacity: 0, duration: 0.1 });
+                    // Keep cursorDot visible but switch to text cursor
+                    gsap.to(cursorDot, { opacity: 1, duration: 0.1 }); 
+                    document.body.style.cursor = 'text';
+                });
+                input.addEventListener('mouseleave', () => {
+                    gsap.to(cursorRing, { opacity: 1, duration: 0.1 });
+                    gsap.to(cursorDot, { opacity: 1, duration: 0.1 });
+                    document.body.style.cursor = 'none';
+                });
             });
-            emailInput.addEventListener('mouseleave', () => {
-                gsap.to(cursorRing, { opacity: 1, duration: 0.1 });
-                gsap.to(cursorDot, { opacity: 1, duration: 0.1 });
-                document.body.style.cursor = 'none';
+            
+            // --- GSAP Animations ---
+
+            // Floating Y-Logo animation
+            gsap.to('.y-logo', {
+                y: -5,
+                duration: 1.5,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: -1
             });
-            messageInput.addEventListener('mouseenter', () => {
-                gsap.to(cursorRing, { opacity: 0, duration: 0.1 });
-                gsap.to(cursorDot, { opacity: 0, duration: 0.1 });
-                document.body.style.cursor = 'text';
-            });
-            messageInput.addEventListener('mouseleave', () => {
-                gsap.to(cursorRing, { opacity: 1, duration: 0.1 });
-                gsap.to(cursorDot, { opacity: 1, duration: 0.1 });
-                document.body.style.cursor = 'none';
+            
+            // Pulsing Resume button
+            gsap.to('.resume-button', {
+                scale: 1.05,
+                duration: 1.2,
+                ease: "power1.inOut",
+                yoyo: true,
+                repeat: -1
             });
 
-            // Specific hover animation for the Send button
-            sendButton.addEventListener('mouseenter', () => {
-                gsap.to(sendButton, { y: -5, boxShadow: '0 10px 20px rgba(237, 201, 103, 0.4)', duration: 0.3 });
-            });
-            sendButton.addEventListener('mouseleave', () => {
-                gsap.to(sendButton, { y: 0, boxShadow: '0 5px 15px rgba(0, 0, 0, 0.2)', duration: 0.3 });
+            // Dynamic Header Background Color on scroll
+            gsap.to('#navbar-container', {
+                backgroundColor: 'rgba(17, 34, 64, 0.8)', // Slightly darker and less transparent 
+                boxShadow: '0 4px 15px rgba(0, 0, 0, 0.3)',
+                duration: 0.5,
+                ease: "power1.out",
+                scrollTrigger: {
+                    trigger: '#hero',
+                    start: 'bottom top',
+                    toggleActions: 'play none none reverse',
+                }
             });
 
-            // Hover animation for Project Cards
+            // Staggered text reveal for Hero Section
+            gsap.from('#hero h1, #hero p, #hero a', {
+                opacity: 0,
+                y: 50,
+                stagger: 0.3,
+                duration: 1,
+                ease: "power2.out",
+                delay: 0.5
+            });
+
+            // General Scroll-triggered opacity/slide-up for sections
+            const sections = ['about', 'projects', 'skills', 'contact'];
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section) {
+                    gsap.fromTo(section, 
+                        { opacity: 0, y: 50 },
+                        { 
+                            opacity: 1, 
+                            y: 0, 
+                            duration: 1, 
+                            scrollTrigger: {
+                                trigger: section,
+                                start: "top 80%", 
+                                toggleActions: "play none none none"
+                            }
+                        }
+                    );
+                }
+            });
+            
+            // Hover animation for Project Cards (This animation remains, as requested)
+            const projectCards = document.querySelectorAll('.project-card');
             projectCards.forEach(card => {
                 card.addEventListener('mouseenter', () => {
                     gsap.to(card, {
                         y: -15, 
-                        boxShadow: '0 20px 40px rgba(237, 201, 103, 0.4)',
+                        boxShadow: '0 25px 50px rgba(237, 201, 103, 0.4)',
                         zIndex: 10,
                         duration: 0.3,
                         ease: "power2.out"
@@ -706,56 +565,100 @@
                 });
             });
 
-            // Hover animation for Skill Categories
+            // Hover animation for Skill Categories (applied using the hover:border-gold class)
+            const skillCategoryBoxes = document.querySelectorAll('.skill-category-box');
             skillCategoryBoxes.forEach(box => {
                 box.addEventListener('mouseenter', () => {
-                    gsap.to(box, {
-                        y: -10,
-                        boxShadow: '0 10px 20px rgba(237, 201, 103, 0.3)',
-                        duration: 0.3,
-                        ease: "power2.out"
-                    });
+                    gsap.to(box, { y: -10, duration: 0.3, ease: "power2.out" });
                 });
                 box.addEventListener('mouseleave', () => {
-                    gsap.to(box, {
-                        y: 0,
-                        boxShadow: '0 5px 15px rgba(0, 0, 0, 0.2)',
-                        duration: 0.3,
-                        ease: "power2.out"
+                    gsap.to(box, { y: 0, duration: 0.3, ease: "power2.out" });
+                });
+            });
+
+
+            // --- Navigation Link Observer (Still needed for top nav active state) ---
+            const sectionObserverOptions = {
+                root: null,
+                rootMargin: "-25% 0px -25% 0px", // Use a large margin to activate links in the middle of the screen
+                threshold: 0.3
+            };
+
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const id = entry.target.id;
+                    const navLink = document.querySelector(`.nav-link[href="#${id}"]`);
+
+                    if (entry.isIntersecting) {
+                        // Update Top Nav Links
+                        navLinks.forEach(l => l.classList.remove('active'));
+                        if(navLink) navLink.classList.add('active');
+                    }
+                });
+            }, sectionObserverOptions);
+
+            document.querySelectorAll('main section').forEach(section => {
+                sectionObserver.observe(section);
+            });
+
+
+            // --- Form Submission Handling ---
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            contactForm.addEventListener('submit', async function(event) {
+                event.preventDefault(); 
+                const sendButton = contactForm.querySelector('.send-button');
+
+                // Show a simple loading indicator
+                sendButton.innerHTML = `Sending... <span class="spinner ml-2"></span>`;
+                sendButton.disabled = true;
+
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: contactForm.method,
+                        body: new FormData(contactForm),
+                        headers: {
+                            'Accept': 'application/json'
+                        }
                     });
-                });
-            });
 
-            // Floating animation for the contact box on hover
-            contactBox.addEventListener('mouseenter', () => {
-                gsap.to(contactBox, {
-                    y: -10,
-                    boxShadow: '0 10px 20px rgba(237, 201, 103, 0.4)',
-                    duration: 0.5,
-                    ease: "power2.out"
-                });
-            });
+                    if (response.ok) {
+                        formMessage.textContent = 'Message sent! Thank you for reaching out.';
+                        formMessage.style.color = 'var(--tw-colors-gold)'; // Gold color for success
+                        contactForm.reset();
+                    } else {
+                        const data = await response.json();
+                        if (data.error) {
+                             formMessage.textContent = 'Oops! ' + data.error;
+                        } else {
+                            formMessage.textContent = 'Oops! There was a problem submitting your form.';
+                        }
+                        formMessage.style.color = '#FF4500'; // Orange-Red for error
+                    }
+                } catch (error) {
+                    formMessage.textContent = 'Network error. Please try again.';
+                    formMessage.style.color = '#FF4500';
+                }
 
-            contactBox.addEventListener('mouseleave', () => {
-                gsap.to(contactBox, {
-                    y: 0,
-                    boxShadow: '0 5px 15px rgba(0, 0, 0, 0.2)',
-                    duration: 0.5,
-                    ease: "power2.out"
-                });
+                formMessage.style.display = 'block';
+                // Reset the button
+                sendButton.innerHTML = 'Send Message';
+                sendButton.disabled = false;
+            });
+            
+            // --- Vertical Scroll Progress Bar Logic ---
+            const progressBar = document.getElementById('scroll-progress-bar');
+            
+            document.addEventListener('scroll', () => {
+                // Calculate the scroll percentage of the total scrollable height
+                const totalHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrollPercent = (document.documentElement.scrollTop / totalHeight) * 100;
+                
+                // Set the height of the progress bar (updated from width)
+                progressBar.style.height = `${scrollPercent}%`;
             });
         };
-        
-        // New JavaScript for the scroll progress bar
-        const progressBar = document.getElementById('scroll-progress-bar');
-        
-        document.addEventListener('scroll', () => {
-            const scrollPercent = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight));
-            const progressBarHeight = document.getElementById('scroll-progress-bar').offsetHeight;
-            const topPosition = scrollPercent * (window.innerHeight - progressBarHeight);
-            progressBar.style.transform = `translateY(${topPosition}px)`;
-        });
-
     </script>
 </body>
 </html>
